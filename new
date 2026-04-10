@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Features</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.2);
+            --text-bright: #ffffff;
+            --text-muted: #a1a1aa;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-bright);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section Styling */
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+            background: radial-gradient(circle at top center, #1e1b4b 0%, #050505 60%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.2rem;
+        }
+
+        /* Features Grid */
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--accent-glow);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* The "Switch" Demo Section */
+        .demo-section {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .tab-preview {
+            background: #111;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            max-width: 800px;
+            margin: 40px auto;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+        }
+
+        .tab-header {
+            background: #1a1a1a;
+            padding: 12px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: #333; }
+        .dot.red { background: #ff5f56; }
+        .dot.yellow { background: #ffbd2e; }
+        .dot.green { background: #27c93f; }
+
+        /* Animation class */
+        .reveal {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1 class="reveal">The Future of Focus.</h1>
+        <p class="reveal">Nexus organizes your digital chaos into a single, high-performance interface. Stop searching, start doing.</p>
+    </section>
+
+    <div class="features-container">
+        <div class="feature-card">
+            <div class="icon-box">⚡</div>
+            <h3>Instant Switching</h3>
+            <p>Switch between apps and projects with zero latency. Built on a lightning-fast custom engine.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon-box">🛠️</div>
+            <h3>Custom Workspaces</h3>
+            <p>Modify your layout. Group your favorite tools exactly how you want them to feel.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon-box">🔒</div>
+            <h3>Secure Sync</h3>
+            <p>Your data is encrypted end-to-end. Sync your workflow across any device safely.</p>
+        </div>
+    </div>
+
+    <section class="demo-section">
+        <h2>Experience the Speed</h2>
+        <div class="tab-preview">
+            <div class="tab-header">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div style="padding: 60px; color: var(--text-muted);">
+                [ Dashboard Visual Preview ]
+                <br><br>
+                <small>Hover over the cards above to see the aesthetic glow effect.</small>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
