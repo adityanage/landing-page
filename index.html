@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Workspace</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --nexus-blue: #2563eb;
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        p { color: var(--text-dim); margin-bottom: 30px; }
+
+        /* Tab Bar Styling */
+        .tab-bar {
+            display: flex;
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 12px 12px 0 0;
+            gap: 10px;
+            border-bottom: 2px solid #333;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 8px 20px;
+            background: #2a2a2a;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab:hover { background: #3a3a3a; }
+        .tab.active {
+            background: var(--nexus-blue);
+            border-color: #60a5fa;
+        }
+
+        /* Content Area */
+        .content-area {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 0 0 12px 12px;
+            min-height: 200px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .controls { margin-top: 20px; }
+        button {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .add-btn { background: var(--nexus-blue); color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Nexus Tab Manager</h1>
+        <p>Modify and switch your workflow at light speed.</p>
+
+        <div class="tab-bar" id="tabBar">
+            <div class="tab active" onclick="switchTab(event, 'content1')">Dashboard</div>
+            <div class="tab" onclick="switchTab(event, 'content2')">Analytics</div>
+            <div class="tab" onclick="switchTab(event, 'content3')">Settings</div>
+        </div>
+
+        <div class="content-area" id="contentArea">
+            <div id="content1" class="tab-content active">
+                <h3>Welcome to your Dashboard</h3>
+                <p>Everything you need is right here. No lag, no clutter.</p>
+            </div>
